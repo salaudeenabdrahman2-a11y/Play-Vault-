@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0618">
+<meta name="6a97888e-site-verification" content="2d0ab21a4d3e290a3477cf97204ef9d7">
+<title>Playvault</title>
+<script src="https://telegram.org/js/telegram-web-app.js?56"></script>
+<script src='//libtl.com/sdk.js' data-zone='12392915' data-sdk='show_12392915'></script>
+<script src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{try{new AdexiumWidget({wid:'d8fa3b18-a8fe-43f0-8b0e-3429f5d9a8e8',adFormat:'interstitial'}).autoMode()}catch(e){}});</script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0618;--vio:#8b5cf6;--cy:#22e5ff;--pk:#ff7ad9;--txt:#f1eeff;--mut:#c9c0ff;--line:#3a2f7a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -5%,#4b2bb5 0,#1a0f4a 38%,#0b0618 78%) fixed;color:var(--txt);font:15px Sora,system-ui,Arial;min-height:100vh}
+.app{max-width:480px;margin:auto;padding:0 16px calc(130px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0 0}.who{display:flex;align-items:center;gap:12px}
+.ava{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--pk),var(--vio));display:grid;place-items:center;font-weight:800;box-shadow:0 0 0 2px #2e2466,0 6px 18px rgba(139,92,246,.5)}
+.chip{display:flex;align-items:center;gap:6px;background:linear-gradient(100deg,var(--pk),var(--vio));border-radius:20px;padding:7px 13px;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(255,122,217,.35)}
+.coin{width:12px;height:12px;border-radius:50%;background:#fff3b0;box-shadow:inset -2px -2px 0 #f5b301}
+.mut{color:var(--mut)}.sm{font-size:11px;letter-spacing:1px}h1{font-size:24px;margin:20px 0 6px}h2{margin:8px 0}p{color:var(--mut);line-height:1.5}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:20px;margin-top:18px;background:linear-gradient(135deg,#7c3aed,#4f46e5 48%,#06b6d4 115%);box-shadow:0 18px 40px rgba(79,70,229,.45)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.08) 0 14px,transparent 14px 36px)}
+.hero>*{position:relative}.hero .mas{position:absolute;right:8px;top:12px}
+.lab{font-size:11px;letter-spacing:2px;font-weight:700;color:#e2dcff}.num{font-size:52px;font-weight:800;line-height:1.1;margin-top:6px}
+.sub{display:inline-block;margin-top:8px;background:rgba(0,0,0,.25);border-radius:20px;padding:7px 12px;font-size:12px;font-weight:600}
+.two{display:flex;gap:10px;margin-top:20px}.two button{flex:1;border-radius:16px;padding:14px;font:800 14px Sora,system-ui,sans-serif;min-height:46px}
+.wbtn{border:0;background:#fff;color:#4a22b8}.gbtn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.tile{display:grid;gap:8px;justify-items:center;padding:14px 4px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);color:var(--txt);font:600 12px Sora,system-ui,sans-serif}
+.tile i{width:48px;height:48px;border-radius:15px;display:grid;place-items:center}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:24px;padding:16px;margin-top:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn{border:0;border-radius:16px;padding:14px;background:linear-gradient(100deg,var(--vio),#5b8cff);color:#fff;font:800 15px Sora,system-ui,sans-serif;width:100%;margin-top:12px;min-height:46px;cursor:pointer}
+.btn.cy{background:linear-gradient(100deg,var(--cy),#6ee7ff);color:#04202a}.btn.mini{width:auto;margin:0;padding:11px 18px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.pill{display:inline-block;background:rgba(34,229,255,.14);border:1px solid #22e5ff66;color:#9af6ff;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700}
+.sec{display:none}.sec.on{display:block}
+input{width:100%;background:#0e0826;border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--txt);font-size:14px;margin-top:10px}
+.gc{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px;border-radius:26px;border:1px solid var(--line)}
+.gi{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:28px;font-weight:800;flex:none}
+.gc b{font-size:16px}.gc .d{font-size:12px;color:var(--mut);margin:2px 0 6px}.pts{background:rgba(255,255,255,.1);border-radius:12px;padding:3px 9px;font-size:11px;font-weight:700;color:#fff3b0}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.day{padding:12px 4px;text-align:center;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:12px;color:var(--mut)}.day b{display:block;font-size:18px;color:#fff;margin-top:4px}
+.day.done{background:rgba(34,229,255,.14);border-color:#22e5ff88}.day.now{border-color:var(--pk);box-shadow:0 0 14px rgba(255,122,217,.5)}
+.link{margin-top:12px;padding:13px;border-radius:14px;border:1px dashed rgba(255,255,255,.6);background:rgba(0,0,0,.22);font-size:12px;word-break:break-all;user-select:none;-webkit-user-select:none}
+.nav{position:fixed;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:452px;margin:auto;height:74px;border-radius:32px;background:rgba(21,12,58,.94);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;justify-content:space-around;align-items:center;z-index:10}
+.nav button{background:none;border:0;color:#a99fe0;display:grid;gap:3px;justify-items:center;font:600 11px Sora,system-ui,sans-serif;padding:6px 4px;min-width:50px;min-height:44px}.nav button.on{color:var(--cy)}
+.nav .mid{position:relative;width:86px;min-width:86px}.nav .ring{position:absolute;left:50%;top:-40px;transform:translateX(-50%);width:88px;height:88px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,#22e5ff,#8b5cf6,#ff7ad9,#22e5ff);box-shadow:0 8px 28px rgba(34,229,255,.45);display:block}
+.nav .ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#150c3a}.nav .mid em{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-style:normal}
+.layer{position:fixed;inset:0;z-index:30;display:none}.layer.on{display:block}.dim{position:absolute;inset:0;background:rgba(8,4,24,.74)}
+.panel{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:auto;padding:12px 18px 26px;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#2a1a70,#150c3a);border-top:1px solid #5b4fb0;max-height:92vh;overflow:auto}
+.req{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;margin-top:10px;background:rgba(255,255,255,.05);border:1px solid var(--line)}.req.ok{background:rgba(34,229,255,.10);border-color:#22e5ff66}
+.bd{width:32px;height:32px;border-radius:50%;border:2px solid #5b4fb0;flex:none;display:grid;place-items:center;color:#04202a;font-weight:800}.req.ok .bd{background:var(--cy);border-color:var(--cy)}
+.play{background:var(--bg);padding:16px;overflow:auto}.mid2{text-align:center;padding-top:30px}
+.opt{display:block;width:100%;text-align:left;background:#1d1448;border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:14px;margin:10px 0;font-size:15px}.opt.ok{background:#0f5a45;border-color:#2bd6a0}.opt.no{background:#5a1230;border-color:#ff5c8a}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:12px auto}.t{aspect-ratio:1;border-radius:12px;background:#1d1448;display:grid;place-items:center;font-weight:800;font-size:20px}
+.mc{aspect-ratio:1;border-radius:12px;background:#241a55;border:1px solid var(--line);font-size:26px;color:var(--txt)}
+.dp{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}.dp button{background:#241a55;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font-size:18px}
+#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-90px);background:#241a55;border:1px solid var(--vio);padding:11px 16px;border-radius:14px;font-size:13px;max-width:90%;transition:transform .3s;z-index:60}#toast.show{transform:translate(-50%,0)}#toast.err{background:#4a1230;border-color:#ff5c8a}
+#dbg{display:none;position:fixed;left:8px;right:8px;bottom:100px;background:#4a1230;color:#ffd9e4;padding:10px;border-radius:12px;font-size:11px;z-index:70;word-break:break-word}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="toast"></div><div id="dbg"></div>
+<div class="app">
+<div class="top"><div class="who"><div class="ava" id="ava">PL</div><div><div class="mut sm">WELCOME BACK</div><b id="uname">Player</b></div></div><div class="chip"><span class="coin"></span><span id="hp">0</span></div></div>
+
+<section id="home" class="sec on">
+ <div class="hero"><div class="mas"><svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true"><defs><radialGradient id="mh" cx="38%" cy="28%"><stop offset="0" stop-color="#9af6ff"/><stop offset="1" stop-color="#6a3df0"/></radialGradient></defs><circle cx="60" cy="62" r="52" fill="#1a1050" stroke="#22e5ff" stroke-width="3"/><circle cx="60" cy="62" r="42" fill="url(#mh)"/><g fill="#1a1050"><circle cx="60" cy="26" r="3.5"/><circle cx="60" cy="98" r="3.5"/><circle cx="24" cy="62" r="3.5"/><circle cx="96" cy="62" r="3.5"/></g><rect x="30" y="48" width="60" height="26" rx="13" fill="#0b0618"/><circle cx="46" cy="61" r="7" fill="#22e5ff"/><circle cx="74" cy="61" r="7" fill="#22e5ff"/><path d="M48 84q12 9 24 0" stroke="#0b0618" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="57" y="2" width="6" height="14" rx="3" fill="#ff7ad9"/><circle cx="60" cy="4" r="5" fill="#ff7ad9"/></svg></div>
+  <div class="lab">YOUR POINTS</div><div class="num" id="bal">0</div><div class="sub" id="usd">&asymp; $0</div>
+  <div class="two"><button class="wbtn" id="openw">Withdraw</button><button class="gbtn" data-go="games">Earn more</button></div></div>
+ <div class="tiles">
+  <button class="tile" data-go="games"><i style="background:linear-gradient(135deg,#8b5cf6,#4f46e5)" data-ic="pad"></i>Games</button>
+  <button class="tile" data-go="daily"><i style="background:linear-gradient(135deg,#ffb86b,#f97316)" data-ic="cal"></i>Check-in</button>
+  <button class="tile" data-go="friends"><i style="background:linear-gradient(135deg,#ff7ad9,#8b5cf6)" data-ic="users"></i>Invite</button>
+  <button class="tile" id="tw"><i style="background:linear-gradient(135deg,#22e5ff,#3b82f6)" data-ic="wallet"></i>Withdraw</button>
+ </div>
+ <div class="glass row"><div><b>Next game</b><div class="mut sm" id="nextg">—</div></div><button class="btn mini" data-go="games">Play</button></div>
+</section>
+
+<section id="daily" class="sec"><h1>Daily check-in</h1><p id="dsub">Check in every day. The reward grows each day.</p><div class="days" id="days"></div><button class="btn cy" id="ci">Check in</button></section>
+
+<section id="games" class="sec"><h1>Games</h1><span class="pill" id="gtimer">—</span><p id="ginfo"></p><div id="glist"></div></section>
+
+<section id="friends" class="sec"><h1>Invite friends</h1>
+ <div class="hero" style="background:linear-gradient(135deg,#c026d3,#7c3aed 55%,#4f46e5)"><div class="mas"><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><defs><radialGradient id="mf" cx="38%" cy="28%"><stop offset="0" stop-color="#9af6ff"/><stop offset="1" stop-color="#6a3df0"/></radialGradient></defs><circle cx="60" cy="62" r="52" fill="#1a1050" stroke="#22e5ff" stroke-width="3"/><circle cx="60" cy="62" r="42" fill="url(#mf)"/><g fill="#1a1050"><circle cx="60" cy="26" r="3.5"/><circle cx="60" cy="98" r="3.5"/><circle cx="24" cy="62" r="3.5"/><circle cx="96" cy="62" r="3.5"/></g><rect x="30" y="48" width="60" height="26" rx="13" fill="#0b0618"/><circle cx="46" cy="61" r="7" fill="#22e5ff"/><circle cx="74" cy="61" r="7" fill="#22e5ff"/><path d="M48 84q12 9 24 0" stroke="#0b0618" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="57" y="2" width="6" height="14" rx="3" fill="#ff7ad9"/><circle cx="60" cy="4" r="5" fill="#ff7ad9"/></svg></div>
+  <div style="max-width:230px;font-size:22px;font-weight:800;line-height:1.15">Earn <span id="refb">200</span> points for every friend</div>
+  <p style="color:#f1eeff;max-width:230px;font-size:13px">You get them when your friend finishes their first game.</p>
+  <div class="link" id="reflink">—</div>
+  <div class="two"><button class="wbtn" id="copy">Copy link</button><button class="gbtn" id="share">Share</button></div></div>
+ <div class="glass row"><span class="mut">Friends joined</span><b id="refn">0</b></div></section>
+
+<section id="wallet" class="sec"><h1>Wallet</h1>
+ <div class="glass"><div class="mut sm">AVAILABLE</div><div class="num" id="wbal">0</div><p id="wrate" class="sm"></p><button class="btn" id="openw2">Withdraw</button></div>
+ <h3>Recent requests</h3><div id="wlist" class="mut">No requests yet.</div>
+ <div class="glass sm">Payouts are sent in GRAM on the TON network. Never share your wallet recovery phrase with anyone.</div></section>
+</div>
+
+<div class="layer" id="sheet"><div class="dim" id="sdim"></div><div class="panel">
+ <div class="row"><b style="font-size:22px">Withdraw</b><span class="pill" id="sdone">0 of 4 done</span></div>
+ <p>Finish every step to unlock your withdrawal.</p><div id="reqs"></div>
+ <input id="waddr" placeholder="Your TON wallet address (UQ... or EQ...)" autocomplete="off">
+ <input id="wpts" type="number" inputmode="numeric" placeholder="Points to withdraw">
+ <p class="sm" id="wgram"></p><button class="btn" id="wgo" disabled>Withdraw</button></div></div>
+
+<div class="layer play" id="play"><div class="row"><b id="pt"></b><button class="pill" id="pq" style="border:0">Quit</button></div><div id="pb"></div></div>
+<div class="layer" id="pop"><div class="dim"></div><div class="panel" style="text-align:center"><h2 id="pph"></h2><p id="ppt"></p><button class="btn cy" id="ppk">OK</button></div></div>
+
+<nav class="nav">
+ <button class="on" data-go="home" data-ic="home">Home</button>
+ <button data-go="daily" data-ic="cal">Daily</button>
+ <button class="mid" data-go="games"><span class="ring"><span><svg viewBox="0 0 120 120" width="60" height="60" aria-hidden="true"><defs><radialGradient id="mn" cx="38%" cy="28%"><stop offset="0" stop-color="#9af6ff"/><stop offset="1" stop-color="#6a3df0"/></radialGradient></defs><circle cx="60" cy="62" r="52" fill="#1a1050" stroke="#22e5ff" stroke-width="3"/><circle cx="60" cy="62" r="42" fill="url(#mn)"/><g fill="#1a1050"><circle cx="60" cy="26" r="3.5"/><circle cx="60" cy="98" r="3.5"/><circle cx="24" cy="62" r="3.5"/><circle cx="96" cy="62" r="3.5"/></g><rect x="30" y="48" width="60" height="26" rx="13" fill="#0b0618"/><circle cx="46" cy="61" r="7" fill="#22e5ff"/><circle cx="74" cy="61" r="7" fill="#22e5ff"/><path d="M48 84q12 9 24 0" stroke="#0b0618" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="57" y="2" width="6" height="14" rx="3" fill="#ff7ad9"/><circle cx="60" cy="4" r="5" fill="#ff7ad9"/></svg></span></span><em>Games</em></button>
+ <button data-go="friends" data-ic="users">Friends</button>
+ <button data-go="wallet" data-ic="wallet">Wallet</button>
+</nav>
+
+<script>
+let step="page loaded";
+function dbg(m){const e=document.getElementById("dbg");if(e){e.style.display="block";e.textContent=m}}
+window.addEventListener("error",ev=>dbg("Script error: "+ev.message+" (line "+ev.lineno+")"));
+window.addEventListener("unhandledrejection",ev=>dbg("Error: "+((ev.reason&&ev.reason.message)||ev.reason)));
+const CFG={URL:"https://emgbqeoxurxpspwpctnp.supabase.co",KEY:"sb_publishable_saTgoci9VEcIeljk9H2ujQ_P3lmPLM1",BOT:"Play_vaultbot"};
+const API=CFG.URL+"/functions/v1/api";
+const $=id=>document.getElementById(id),tg=window.Telegram?.WebApp;
+let S=null,token=localStorage.getItem("pv_session"),offset=0,busy=false,gid=null,gtok=0,refLink="";
+const fmt=n=>Number(n).toLocaleString();
+const usd=p=>"\u2248 $"+(Number(p)*(S?.usd_per_1000||0)/1000).toFixed(4);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const IC={home:'<path d="M3 11l9-8 9 8v10H3z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/>',wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>',pad:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18 14h.01"/>'};
+document.querySelectorAll("[data-ic]").forEach(e=>{const s=`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[e.dataset.ic]}</svg>`;e.tagName==="I"?e.innerHTML=s.replace("currentColor","#fff"):e.insertAdjacentHTML("afterbegin",s)});
+function toast(m,e){const t=$("toast");t.textContent=m;t.className="show"+(e?" err":"");clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",3200)}
+async function api(action,payload={},auth=true){
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);let res;
+ try{res=await fetch(API,{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","apikey":CFG.KEY,...(auth&&token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify({action,...payload})})}
+ catch(e){throw new Error(e.name==="AbortError"?"The server did not answer in time.":"Could not reach the server")}finally{clearTimeout(to)}
+ const d=await res.json().catch(()=>({}));if(!res.ok||d.success===false)throw new Error(d.error||"Request failed");return d;
+}
+function go(t){document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id===t));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===t));window.scrollTo(0,0)}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+function pop(h,t){$("pph").textContent=h;$("ppt").textContent=t;$("pop").classList.add("on")}
+$("ppk").onclick=()=>$("pop").classList.remove("on");
+
+const GL=[["trivia","Trivia quiz","5 general knowledge questions","#8b5cf6","#4f46e5","?"],["puzzle","Number puzzle","Slide and merge to reach 128","#22e5ff","#3b82f6","2048"],["memory","Memory match","Find all 8 pairs","#ff7ad9","#c026d3","M"],["tap","Tap rush","Tap the orb for 15 seconds","#ffb86b","#f97316","T"],["math","Math sprint","6 quick sums","#34d399","#0891b2","+"],["word","Word scramble","Unscramble 4 words","#fb7185","#e11d48","W"]];
+$("glist").innerHTML=GL.map(g=>`<div class="gc" style="background:linear-gradient(135deg,${g[3]}33,#17103a 70%)"><div class="gi" style="background:linear-gradient(135deg,${g[3]},${g[4]})">${g[5]}</div><div style="flex:1"><b>${g[1]}</b><div class="d">${g[2]}</div><span class="pts">+100 pts</span></div><button class="btn mini" data-g="${g[0]}">Play</button></div>`).join("");
+
+function wait(){return S&&S.next_game_at?Math.max(0,new Date(S.next_game_at).getTime()-(Date.now()+offset)):0}
+function reqs(){
+ const R=S.rules,a=$("waddr").value.trim();
+ return [[S.games_played>=R.min_games,"Play "+R.min_games+" games",S.games_played+" of "+R.min_games+" played"],[S.ads_watched>=R.min_ads,"Watch "+R.min_ads+" ads",S.ads_watched+" of "+R.min_ads+" watched"],[S.balance>=R.min_withdraw_points,"Reach "+fmt(R.min_withdraw_points)+" points",fmt(S.balance)+" of "+fmt(R.min_withdraw_points)+" (about "+usd(R.min_withdraw_points).replace("\u2248 ","")+")"],[/^(EQ|UQ)[A-Za-z0-9_-]{46}$/.test(a),"Add your TON wallet","Payouts are sent in GRAM"]];
+}
+function renderSheet(){
+ if(!S)return;const r=reqs(),n=r.filter(x=>x[0]).length;
+ $("reqs").innerHTML=r.map(x=>`<div class="req ${x[0]?"ok":""}"><div class="bd">${x[0]?"\u2713":""}</div><div style="flex:1"><b>${x[1]}</b><div class="mut sm">${x[2]}</div></div></div>`).join("");
+ $("sdone").textContent=n+" of 4 done";
+ $("wgram").textContent=S.gram_rate?"Rate: 1,000 points = "+S.gram_rate+" GRAM":"The payout rate is not set yet.";
+ $("wgo").disabled=busy||n<4||!S.gram_rate;$("wgo").textContent=n<4?"Complete "+(4-n)+" more steps":"Withdraw";
+}
+function render(){
+ if(!S)return;const R=S.rules;
+ $("hp").textContent=fmt(S.balance);$("bal").textContent=$("wbal").textContent=fmt(S.balance);$("usd").textContent=usd(S.balance);
+ $("wrate").textContent="1,000 points = $"+Number(S.usd_per_1000).toFixed(2);
+ $("refb").textContent=fmt(R.referral_bonus);$("refn").textContent=S.referrals;
+ const arr=R.checkin_points,st=S.streak,next=S.checked_today?st:st+1>arr.length?1:st+1;
+ $("days").innerHTML=arr.map((p,i)=>`<div class="day ${i<st&&(S.checked_today||st<arr.length)?"done":""} ${i+1===next&&!S.checked_today?"now":""}">Day ${i+1}<b>+${p}</b></div>`).join("");
+ $("ci").disabled=busy||S.checked_today;$("ci").textContent=S.checked_today?"Checked in today":"Check in";
+ $("wlist").innerHTML=S.withdrawals.length?S.withdrawals.map(w=>`<div class="row" style="padding:8px 0"><span>${fmt(w.points)} pts (${Number(w.gram).toFixed(2)} GRAM)</span><span class="pill">${w.status}</span></div>`).join(""):"No requests yet.";
+ renderSheet();tick();
+}
+function tick(){
+ if(!S)return;const w=wait(),left=S.rules.daily_games-S.games_today;
+ const t=left<=0?"Daily limit reached":w>0?"Next game in "+Math.floor(w/60000)+":"+String(Math.floor(w/1000)%60).padStart(2,"0"):"Ready to play";
+ $("gtimer").textContent=t;$("nextg").textContent=t;
+ $("ginfo").textContent="Each finished game can pay up to "+S.rules.points_full+" points ("+usd(S.rules.points_full)+"). Rest 45 minutes between games.";
+ document.querySelectorAll("[data-g]").forEach(b=>{b.disabled=busy||w>0||left<=0;b.textContent=w>0?"Wait":"Play"});
+}
+setInterval(tick,1000);
+function setState(d){if(!d.state)return;S=d.state;offset=new Date(S.server_time).getTime()-Date.now();render()}
+
+const QB=[["What is the capital of France?",["Paris","Rome","Madrid","Berlin"],0],["Which planet is known as the Red Planet?",["Venus","Mars","Jupiter","Mercury"],1],["How many continents are there?",["5","6","7","8"],2],["Who painted the Mona Lisa?",["Picasso","Van Gogh","Da Vinci","Monet"],2],["What is the largest ocean?",["Atlantic","Indian","Arctic","Pacific"],3],["Which gas do plants absorb?",["Oxygen","Carbon dioxide","Helium","Nitrogen"],1],["What is the capital of Nigeria?",["Lagos","Abuja","Kano","Ibadan"],1],["How many days are in a leap year?",["364","365","366","367"],2],["Which is the longest river in Africa?",["Congo","Niger","Nile","Zambezi"],2],["What is H2O commonly called?",["Salt","Water","Acid","Sugar"],1],["Who was the first person on the Moon?",["Neil Armstrong","Buzz Aldrin","Yuri Gagarin","Michael Collins"],0],["Which animal is the largest on Earth?",["Elephant","Blue whale","Giraffe","Shark"],1],["How many sides does a hexagon have?",["5","6","7","8"],1],["Which country has the most people?",["USA","Brazil","India","Nigeria"],2],["What is the hardest natural substance?",["Gold","Iron","Diamond","Quartz"],2],["In which continent is Egypt?",["Asia","Africa","Europe","Australia"],1],["What do bees make?",["Milk","Honey","Silk","Wax paper"],1],["How many minutes are in an hour?",["50","60","70","100"],1],["Which language has the most native speakers?",["English","Spanish","Mandarin Chinese","French"],2],["What is the capital of Ghana?",["Accra","Kumasi","Tema","Tamale"],0],["Which organ pumps blood?",["Liver","Lungs","Heart","Kidney"],2],["What is 12 x 12?",["124","144","132","154"],1],["Which metal is liquid at room temperature?",["Mercury","Iron","Copper","Zinc"],0],["Which season comes after summer?",["Spring","Winter","Autumn","Monsoon"],2]];
+function trivia(box,done){
+ const qs=[...QB].sort(()=>Math.random()-.5).slice(0,5);let i=0;
+ (function show(){
+  if(i>=qs.length)return done();
+  const [q,o,c]=qs[i];
+  box.innerHTML=`<p class="mut">Question ${i+1} of 5</p><h2>${q}</h2>`+o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join("");
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+   box.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+   b.classList.add(Number(b.dataset.k)===c?"ok":"no");
+   box.querySelectorAll(".opt")[c].classList.add("ok");
+   setTimeout(()=>{i++;show()},800);
+  });
+ })();
+}
+function step2048(d,a){
+ const n=a.slice();
+ for(let k=0;k<4;k++){
+  const idx=[0,1,2,3].map(j=>d==="L"?k*4+j:d==="R"?k*4+3-j:d==="U"?j*4+k:(3-j)*4+k);
+  let l=idx.map(i=>a[i]).filter(v=>v);
+  for(let i=0;i<l.length-1;i++)if(l[i]===l[i+1]){l[i]*=2;l.splice(i+1,1)}
+  while(l.length<4)l.push(0);
+  idx.forEach((i,j)=>n[i]=l[j]);
+ }
+ return n;
+}
+function puzzle(box,done){
+ let g=Array(16).fill(0),over=false;
+ const add=()=>{const e=g.map((v,i)=>v?-1:i).filter(i=>i>=0);if(e.length)g[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4};
+ add();add();
+ function draw(){
+  box.innerHTML=`<p class="mut">Reach 128. Swipe or use the arrows.</p><div class="g4">${g.map(v=>`<div class="t" style="opacity:${v?1:.35}">${v||""}</div>`).join("")}</div><div class="dp"><span></span><button data-d="U">↑</button><span></span><button data-d="L">←</button><button data-d="D">↓</button><button data-d="R">→</button></div>`;
+  box.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>mv(b.dataset.d));
+ }
+ function mv(d){
+  if(over)return;const n=step2048(d,g);
+  if(n.join()!==g.join()){g=n;add()}
+  draw();
+  if(g.includes(128)||["L","R","U","D"].every(x=>step2048(x,g).join()===g.join())){over=true;setTimeout(done,600)}
+ }
+ let sx=0,sy=0;
+ box.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};
+ box.ontouchend=e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<30)return;mv(Math.abs(dx)>Math.abs(dy)?(dx>0?"R":"L"):(dy>0?"D":"U"))};
+ draw();
+}
+function memory(box,done){
+ const em=["🍎","🚀","🎲","🔥","🌙","💎","🎧","⚡"],cards=[...em,...em].sort(()=>Math.random()-.5);
+ let open=[],found=0,lock=false;
+ box.innerHTML=`<p class="mut">Find all 8 pairs.</p><div class="g4">${cards.map((e,i)=>`<button class="mc" data-i="${i}">?</button>`).join("")}</div>`;
+ const bs=box.querySelectorAll(".mc");
+ bs.forEach(b=>b.onclick=()=>{
+  const i=Number(b.dataset.i);if(lock||open.includes(i)||b.disabled)return;
+  b.textContent=cards[i];open.push(i);
+  if(open.length===2){
+   lock=true;const[a,c]=open;
+   if(cards[a]===cards[c]){bs[a].disabled=bs[c].disabled=true;found++;open=[];lock=false;if(found===8)setTimeout(done,600)}
+   else setTimeout(()=>{bs[a].textContent=bs[c].textContent="?";open=[];lock=false},800);
+  }
+ });
+}
+
+const WORDS=["planet","garden","rocket","silver","orange","bridge","market","island","castle","pocket","dragon","coffee"];
+function tap(box,done){
+ let n=0,t=15;
+ box.innerHTML='<p class="mut">Tap the glowing orb as many times as you can. <b id="tt">15</b>s left</p><div id="ar" style="position:relative;height:380px;border-radius:20px;background:#120a30;border:1px solid #3a2f7a;overflow:hidden"></div><p class="mut">Score: <b id="ts">0</b></p>';
+ const ar=box.querySelector("#ar");
+ function orb(){ar.innerHTML="";const b=document.createElement("button");b.setAttribute("aria-label","orb");b.style.cssText="position:absolute;width:64px;height:64px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#9af6ff,#6a3df0);box-shadow:0 0 24px #22e5ff;left:"+Math.random()*(ar.clientWidth-64)+"px;top:"+Math.random()*316+"px";b.onclick=()=>{n++;box.querySelector("#ts").textContent=n;orb()};ar.appendChild(b)}
+ orb();const iv=setInterval(()=>{t--;const e=box.querySelector("#tt");if(e)e.textContent=t;if(t<=0){clearInterval(iv);done()}},1000);
+}
+function math(box,done){
+ let i=0;const qs=[];
+ for(let k=0;k<6;k++){const a=2+Math.floor(Math.random()*18),b=2+Math.floor(Math.random()*9),op=["+","-","\u00d7"][k%3],r=op==="+"?a+b:op==="-"?a-b:a*b,o=new Set([r]);while(o.size<4)o.add(r+Math.floor(Math.random()*11)-5);qs.push([a+" "+op+" "+b+" = ?",[...o].sort(()=>Math.random()-.5),r])}
+ (function show(){
+  if(i>=6)return done();const [q,o,r]=qs[i];
+  box.innerHTML=`<p class="mut">Question ${i+1} of 6</p><h2>${q}</h2>`+o.map(v=>`<button class="opt" data-v="${v}">${v}</button>`).join("");
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{box.querySelectorAll(".opt").forEach(x=>x.disabled=true);b.classList.add(Number(b.dataset.v)===r?"ok":"no");setTimeout(()=>{i++;show()},600)});
+ })();
+}
+function word(box,done){
+ const ws=[...WORDS].sort(()=>Math.random()-.5).slice(0,4);let i=0;
+ (function show(){
+  if(i>=4)return done();const w=ws[i];let s=w;while(s===w)s=[...w].sort(()=>Math.random()-.5).join("");
+  box.innerHTML=`<p class="mut">Word ${i+1} of 4</p><h2 style="letter-spacing:6px;text-transform:uppercase">${s}</h2><input id="wi" placeholder="Type the word" autocomplete="off" autocapitalize="off"><button class="btn cy" id="wb">Check</button><p class="mut" id="wm"></p>`;
+  box.querySelector("#wb").onclick=()=>{box.querySelector("#wi").value.trim().toLowerCase()===w?(i++,show()):box.querySelector("#wm").textContent="Not quite. Try again."};
+ })();
+}
+const GAMES={trivia,puzzle,memory,tap,math,word};
+
+// ---- reward ad: Monetag rewarded interstitial. The server pays only after Monetag reports the view.
+async function rewardAd(){
+ const f=window.show_12392915;if(typeof f!=="function")throw new Error("No ad available right now. Try again later.");
+ const a=await api("ad_start",{game_id:gid,partner:"monetag"});const t0=Date.now();
+ try{await f({ymid:a.ad_id})}catch(e){throw new Error("The ad could not be shown. Try again.")}
+ const w=11000-(Date.now()-t0);if(w>0)await sleep(w);
+ for(let i=0;i<10;i++){
+  try{await api("ad_complete",{ad_id:a.ad_id});return a.ad_id}
+  catch(e){if(!/Waiting for ad confirmation|not finished/.test(e.message))throw e;if(i===9)throw new Error("We could not confirm the ad. Please try again.");await sleep(2000)}
+ }
+}
+async function afterGame(){
+ $("pb").ontouchstart=$("pb").ontouchend=null;
+ $("pb").innerHTML='<div class="mid2"><h2>Great game!</h2><p>Loading your reward ad...</p></div>';
+ try{
+  const ad=S.rules.ads_required?await rewardAd():null;
+  const d=await api("finish_game",{game_id:gid,ad_id:ad});setState(d);
+  const full=d.reward>=S.rules.points_full;
+  $("pb").innerHTML=`<div class="mid2"><h2>Well played!</h2><div class="num">+${d.reward}</div><p>points ${usd(d.reward)}</p><button class="btn" id="pc">Continue</button></div>`;
+  $("pc").onclick=()=>$("play").classList.remove("on");
+  if(!full)pop("The ad was not clicked","You watched the ad, but it did not earn, so you received "+d.reward+" points instead of "+S.rules.points_full+". Click an ad to get the full reward next time.");
+ }catch(e){
+  $("pb").innerHTML=`<div class="mid2"><h2>${e.message}</h2><button class="btn cy" id="pr">Try again</button><button class="btn" id="pc">Close</button></div>`;
+  $("pr").onclick=afterGame;$("pc").onclick=()=>$("play").classList.remove("on");
+ }
+}
+async function playGame(g){
+ if(busy)return;busy=true;render();
+ try{
+  const d=await api("start_game",{game:g});setState(d);gid=d.game_id;const tok=++gtok;
+  $("pt").textContent=GL.find(x=>x[0]===g)[1];$("play").classList.add("on");$("pb").innerHTML="";
+  GAMES[g]($("pb"),()=>{if(tok===gtok)afterGame()});
+ }catch(e){toast(e.message,true)}finally{busy=false;render()}
+}
+$("pq").onclick=()=>{gtok++;$("pb").ontouchstart=$("pb").ontouchend=null;$("pb").innerHTML="";$("play").classList.remove("on")};
+document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>playGame(b.dataset.g)));
+
+$("ci").onclick=async()=>{if(busy)return;busy=true;render();try{const d=await api("checkin");setState(d);pop("Checked in!","You received +"+d.reward+" points today. Come back tomorrow for more.")}catch(e){toast(e.message,true)}finally{busy=false;render()}};
+function openSheet(){$("sheet").classList.add("on");renderSheet()}
+["openw","openw2","tw"].forEach(i=>$(i).onclick=openSheet);$("sdim").onclick=()=>$("sheet").classList.remove("on");
+$("waddr").oninput=renderSheet;
+$("wgo").onclick=async()=>{
+ if(busy)return;busy=true;renderSheet();
+ try{const d=await api("withdraw",{address:$("waddr").value.trim(),points:Number($("wpts").value||S.balance),key:crypto.randomUUID()});setState(d);$("sheet").classList.remove("on");toast("Withdrawal requested")}
+ catch(e){toast(e.message,true)}finally{busy=false;renderSheet()}
+};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(refLink);toast("Invite link copied")}catch{toast("Could not copy. Try again.",true)}};
+$("share").onclick=()=>{const u="https://t.me/share/url?url="+encodeURIComponent(refLink)+"&text="+encodeURIComponent("Play games and earn points on Playvault!");tg?.openTelegramLink?tg.openTelegramLink(u):window.open(u,"_blank")};
+
+async function boot(){
+ step="starting";tg?.ready();tg?.expand();
+ try{tg?.setHeaderColor?.("#0b0618");tg?.setBackgroundColor?.("#0b0618")}catch{}
+ const initData=tg?.initData||"",u=tg?.initDataUnsafe?.user;
+ if(u){$("uname").textContent=u.first_name||"Player";$("ava").textContent=(u.first_name||"P").slice(0,1).toUpperCase();refLink="https://t.me/"+CFG.BOT+"?startapp="+u.id;$("reflink").textContent=refLink}
+ try{
+  let d;
+  if(initData){step="waiting for the server (login)";d=await api("login",{initData,ref:tg?.initDataUnsafe?.start_param||""},false);token=d.session_token;localStorage.setItem("pv_session",token)}
+  else if(token){d=await api("state")}
+  else{$("nextg").textContent="Open Playvault from Telegram to play.";return}
+  step="done";setState(d);
+ }catch(e){toast(e.message,true);$("nextg").textContent=e.message}
+}
+boot();
+setTimeout(()=>{if(!S)dbg("Still connecting after 15 seconds. Step: "+step)},15000);
+</script>
+</body>
+</html>
