@@ -8,7 +8,7 @@
 <title>Playvault</title>
 <script src="https://telegram.org/js/telegram-web-app.js?56"></script>
 <script src='//libtl.com/sdk.js' data-zone='12392915' data-sdk='show_12392915'></script>
-<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<script src="https://ad.gigapub.tech/script?id=9484"></script>
 <script src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -51,8 +51,6 @@ input{width:100%;background:#0e0826;border:1px solid var(--line);border-radius:1
 .tk b{font-size:14px;display:block}.tk .d{font-size:11px;color:var(--mut);margin-top:2px}
 .tk.done{border-color:#22e5ff55}.tk.done .ti{filter:grayscale(.6);opacity:.8}
 .tk .btn.mini{padding:10px 16px;font-size:13px;min-width:78px}
-.adw{flex-basis:100%;color:#fff;--adsgram-task-font-size:14px}
-.adw adsgram-task{display:block;color:#fff}.adw adsgram-task:not(:defined){display:none}
 .task__reward{margin:0;font-weight:800;color:#fff3b0}
 .task__button{display:inline-block;min-width:78px;text-align:center;padding:10px 16px;border-radius:14px;font:800 13px Sora,system-ui,sans-serif;color:#fff;background:linear-gradient(100deg,var(--vio),#5b8cff)}
 .task__button_claim{background:linear-gradient(100deg,var(--cy),#6ee7ff);color:#04202a}.task__button_done{background:rgba(255,255,255,.14);color:var(--mut)}
@@ -134,8 +132,19 @@ input{width:100%;background:#0e0826;border:1px solid var(--line);border-radius:1
 <script>
 let step="page loaded";
 function dbg(m){const e=document.getElementById("dbg");if(e){e.style.display="block";e.textContent=m}}
-window.addEventListener("error",ev=>dbg("Script error: "+ev.message+" (line "+ev.lineno+")"));
-window.addEventListener("unhandledrejection",ev=>dbg("Error: "+((ev.reason&&ev.reason.message)||ev.reason)));
+// Only errors in this app's own code show the red box. Errors inside other companies' scripts (ads, Telegram)
+// reach us as "Script error." with no line number, so they are only written to the console.
+const pageUrl=()=>location.href.split("#")[0].split("?")[0];
+window.addEventListener("error",ev=>{
+ const own=!!ev.error&&ev.lineno>0&&(!ev.filename||ev.filename.split("#")[0].split("?")[0]===pageUrl());
+ if(!own){try{console.warn("Other script error:",ev.message,ev.filename||"")}catch{}return}
+ dbg("Script error: "+ev.message+" (line "+ev.lineno+")");
+});
+window.addEventListener("unhandledrejection",ev=>{
+ const m=ev.reason&&ev.reason.message;
+ if(!m){try{console.warn("Other script rejection:",ev.reason)}catch{}return}
+ dbg("Error: "+m);
+});
 const CFG={URL:"https://emgbqeoxurxpspwpctnp.supabase.co",KEY:"sb_publishable_saTgoci9VEcIeljk9H2ujQ_P3lmPLM1",BOT:"Play_vaultbot"};
 const API=CFG.URL+"/functions/v1/api";
 const $=id=>document.getElementById(id),tg=window.Telegram?.WebApp;
@@ -235,21 +244,13 @@ function setState(d){if(!d.state)return;S=d.state;offset=new Date(S.server_time)
 
 // ---------- daily tasks ----------
 const TK=[
- {id:"adsgram",t:"Watch AdsGram ad",d:"Finish the sponsored task below",ic:"📺",bg:"linear-gradient(135deg,#22e5ff,#3b82f6)"},
+ {id:"gigapub",t:"Watch a short ad",d:"Watch one short ad",ic:"📺",bg:"linear-gradient(135deg,#22e5ff,#3b82f6)"},
  {id:"monetag",t:"Watch Monetag ad",d:"Watch one short ad",ic:"🎬",bg:"linear-gradient(135deg,#8b5cf6,#4f46e5)"},
  {id:"join_official",t:"Join our official channel",d:"Join, then tap Claim",ic:"📣",bg:"linear-gradient(135deg,#ff7ad9,#8b5cf6)"},
  {id:"join_withdrawal",t:"Join the withdrawal channel",d:"See payout proofs, then tap Claim",ic:"💸",bg:"linear-gradient(135deg,#34d399,#0891b2)"}];
-let agOff=false;
-$("tasks").innerHTML=TK.map(k=>`<div class="tk" id="tk-${k.id}"><div class="ti" style="background:${k.bg}">${k.ic}</div><div style="flex:1;min-width:0"><b>${k.t}</b><div class="d" id="td-${k.id}">${k.d}</div></div><span class="pts" id="tp-${k.id}">+0</span>${k.id==="adsgram"?`<div class="adw" id="adw"><adsgram-task data-block-id="task-63120" data-debug="false" class="task"><p slot="reward" class="task__reward">Reward</p><div slot="button" class="task__button">Go</div><div slot="claim" class="task__button task__button_claim">Claim</div><div slot="done" class="task__button task__button_done">Done</div></adsgram-task></div>`:`<button class="btn mini" data-tk="${k.id}">Go</button>`}</div>`).join("");
-const agEl=document.querySelector("adsgram-task");
-if(agEl){
- agEl.addEventListener("reward",()=>claimTask("adsgram"));
- agEl.addEventListener("onBannerNotFound",()=>{agOff=true;renderTasks()});
- agEl.addEventListener("onError",()=>{agOff=true;renderTasks()});
- agEl.addEventListener("onTooLongSession",()=>toast("Restart the app to load AdsGram tasks",true));
-}
-setTimeout(()=>{if(!customElements.get("adsgram-task")){agOff=true;renderTasks()}},6000);
+$("tasks").innerHTML=TK.map(k=>`<div class="tk" id="tk-${k.id}"><div class="ti" style="background:${k.bg}">${k.ic}</div><div style="flex:1;min-width:0"><b>${k.t}</b><div class="d" id="td-${k.id}">${k.d}</div></div><span class="pts" id="tp-${k.id}">+0</span><button class="btn mini" data-tk="${k.id}">Go</button></div>`).join("");
 function leftTxt(ms){const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);return h>0?h+"h "+m+"m":Math.max(1,m)+"m"}
+const isAdTask=id=>id==="monetag"||id==="gigapub";
 function renderTasks(){
  if(!S||!S.tasks)return;
  S.tasks.forEach(t=>{
@@ -257,14 +258,13 @@ function renderTasks(){
   const ms=t.next_at?new Date(t.next_at).getTime()-(Date.now()+offset):0,avail=ms<=0;
   $("tp-"+t.id).textContent="+"+(t.points||0);
   $("tk-"+t.id).classList.toggle("done",!avail);
-  $("td-"+t.id).textContent=!avail?"Done. Back in "+leftTxt(ms):(t.id==="adsgram"&&agOff?"No AdsGram task is available right now. Try again later.":k.d);
-  if(t.id==="adsgram"){$("adw").style.display=avail&&!agOff?"block":"none"}
-  else{const b=document.querySelector(`[data-tk="${t.id}"]`);b.disabled=busy||!avail;b.textContent=!avail?"Done":t.id==="monetag"?"Watch":joined[t.id]?"Claim":"Join"}
+  $("td-"+t.id).textContent=!avail?"Done. Back in "+leftTxt(ms):k.d;
+  const b=document.querySelector(`[data-tk="${t.id}"]`);b.disabled=busy||!avail;b.textContent=!avail?"Done":isAdTask(t.id)?"Watch":joined[t.id]?"Claim":"Join";
  });
 }
 $("tasks").addEventListener("click",e=>{
  const b=e.target.closest("[data-tk]");if(!b||b.disabled||!S)return;const id=b.dataset.tk;
- if(id==="monetag")return claimTask(id);
+ if(isAdTask(id))return claimTask(id);
  const t=(S.tasks||[]).find(x=>x.id===id);
  if(!joined[id]){joined[id]=true;if(t&&t.url){tg?.openTelegramLink?tg.openTelegramLink(t.url):window.open(t.url,"_blank")}renderTasks()}
  else claimTask(id);
@@ -274,11 +274,8 @@ async function claimTask(id){
  try{
   let ad=null;
   if(id==="monetag")ad=await monetag(async()=>(await api("task_ad_start",{task:"monetag"})).ad_id);
-  let d;
-  for(let i=0;;i++){
-   try{d=await api("task_claim",{task:id,ad_id:ad});break}
-   catch(e){if(id==="adsgram"&&/Waiting for ad confirmation/.test(e.message)&&i<8){await sleep(2500);continue}throw e}
-  }
+  else if(id==="gigapub")ad=await gigapub(async()=>(await api("task_ad_start",{task:"gigapub"})).ad_id);
+  const d=await api("task_claim",{task:id,ad_id:ad});
   setState(d);toast("+"+d.reward+" points");
  }catch(e){if(/Join the channel/.test(e.message))joined[id]=false;toast(e.message,true)}
  finally{busy=false;render()}
@@ -293,6 +290,18 @@ async function monetag(start){
  for(let i=0;i<10;i++){
   try{await api("ad_complete",{ad_id:id});return id}
   catch(e){if(!/Waiting for ad confirmation|not finished/.test(e.message))throw e;if(i===9)throw new Error("We could not confirm the ad. Please try again.");await sleep(2000)}
+ }
+}
+
+// ---------- reward ads: GigaPub. It gives no server confirmation, so the server checks the timing. ----------
+async function gigapub(start){
+ const f=window.showGiga;if(typeof f!=="function")throw new Error("No ad available right now. Try again later.");
+ const id=await start();const t0=Date.now();
+ try{await f()}catch(e){throw new Error("The ad was not finished. Watch the full ad to get your reward.")}
+ const w=9000-(Date.now()-t0);if(w>0)await sleep(w);
+ for(let i=0;i<4;i++){
+  try{await api("ad_complete",{ad_id:id});return id}
+  catch(e){if(!/not finished/.test(e.message)||i===3)throw e;await sleep(1500)}
  }
 }
 
@@ -355,7 +364,7 @@ function arcade(box,make,done){
  const G=make(E);
  function ask(){
   showCont(E.conts,maxL,async()=>{
-   const ad=await monetag(async()=>(await api("ad_start",{game_id:gid,partner:"monetag",purpose:"continue"})).ad_id);
+   const ad=await gigapub(async()=>(await api("ad_start",{game_id:gid,partner:"gigapub",purpose:"continue"})).ad_id);
    const d=await api("continue_game",{game_id:gid,ad_id:ad});setState(d);
    E.conts=typeof d.continues_left==="number"?d.continues_left:Math.max(0,E.conts-1);
    E.lives=1;hearts();E.inv=2200;cd=3;G.reset&&G.reset(true);hideCont();paused=false;
@@ -744,7 +753,7 @@ const GAMES={trivia,snake:(b,d)=>arcade(b,snake,d),runner:(b,d)=>arcade(b,runner
 async function afterGame(secs){
  $("pb").innerHTML='<div class="mid2"><h2>Great game!</h2><p>Loading your reward ad...</p></div>';
  try{
-  const ad=S.rules.ads_required?await monetag(async()=>(await api("ad_start",{game_id:gid,partner:"monetag",purpose:"reward"})).ad_id):null;
+  const ad=S.rules.ads_required?await gigapub(async()=>(await api("ad_start",{game_id:gid,partner:"gigapub",purpose:"reward"})).ad_id):null;
   const d=await api("finish_game",{game_id:gid,ad_id:ad,secs});setState(d);
   $("pb").innerHTML=`<div class="mid2"><h2>Well played!</h2><div class="num">+${d.reward}</div><p>points ${usd(d.reward)}${secs!=null?" · played "+(d.secs??secs)+"s":""}</p><button class="btn" id="pc">Continue</button></div>`;
   $("pc").onclick=()=>$("play").classList.remove("on");
