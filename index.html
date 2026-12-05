@@ -57,8 +57,8 @@ input{width:100%;background:#0e0826;border:1px solid var(--line);border-radius:1
 .link{margin-top:12px;padding:13px;border-radius:14px;border:1px dashed rgba(255,255,255,.6);background:rgba(0,0,0,.22);font-size:12px;word-break:break-all;user-select:none;-webkit-user-select:none}
 .nav{position:fixed;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:452px;margin:auto;height:74px;border-radius:32px;background:rgba(21,12,58,.94);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;justify-content:space-around;align-items:center;z-index:10}
 .nav button{background:none;border:0;color:#a99fe0;display:grid;gap:3px;justify-items:center;font:600 11px Sora,system-ui,sans-serif;padding:6px 4px;min-width:50px;min-height:44px}.nav button.on{color:var(--cy)}
-.nav .mid{position:relative;width:86px;min-width:86px}.nav .ring{position:absolute;left:50%;top:-40px;transform:translateX(-50%);width:88px;height:88px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,#22e5ff,#8b5cf6,#ff7ad9,#22e5ff);box-shadow:0 8px 28px rgba(34,229,255,.45);display:block}
-.nav .ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#150c3a}.nav .mid em{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-style:normal}
+.nav .mid{position:relative;width:86px;min-width:86px}.nav .ring{position:absolute;left:50%;top:-40px;transform:translateX(-50%);width:88px;height:88px;border-radius:50%;padding:5px;background:transparent;box-shadow:none;display:block;transition:background .15s,box-shadow .15s}.nav .mid:active .ring,.nav .mid.touch .ring{background:conic-gradient(from 200deg,#22e5ff,#8b5cf6,#ff7ad9,#22e5ff);box-shadow:0 8px 28px rgba(34,229,255,.45)}.nav .rs{stroke-opacity:0;fill-opacity:0;transition:stroke-opacity .15s,fill-opacity .15s}.nav .mid:active .rs,.nav .mid.touch .rs{stroke-opacity:1;fill-opacity:1}
+.nav .ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:transparent}.nav .mid:active .ring span,.nav .mid.touch .ring span{background:#150c3a}.nav .mid em{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-style:normal}
 .layer{position:fixed;inset:0;z-index:30;display:none}.layer.on{display:block}.dim{position:absolute;inset:0;background:rgba(8,4,24,.74)}
 .panel{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:auto;padding:12px 18px 26px;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#2a1a70,#150c3a);border-top:1px solid #5b4fb0;max-height:92vh;overflow:auto}
 .req{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;margin-top:10px;background:rgba(255,255,255,.05);border:1px solid var(--line)}.req.ok{background:rgba(34,229,255,.10);border-color:#22e5ff66}
@@ -124,7 +124,7 @@ input{width:100%;background:#0e0826;border:1px solid var(--line);border-radius:1
 <nav class="nav">
  <button class="on" data-go="home" data-ic="home">Home</button>
  <button data-go="daily" data-ic="cal">Daily</button>
- <button class="mid" data-go="games"><span class="ring"><span><svg viewBox="0 0 120 120" width="60" height="60" aria-hidden="true"><defs><radialGradient id="mn" cx="38%" cy="28%"><stop offset="0" stop-color="#9af6ff"/><stop offset="1" stop-color="#6a3df0"/></radialGradient></defs><circle cx="60" cy="62" r="52" fill="#1a1050" stroke="#22e5ff" stroke-width="3"/><circle cx="60" cy="62" r="42" fill="url(#mn)"/><g fill="#1a1050"><circle cx="60" cy="26" r="3.5"/><circle cx="60" cy="98" r="3.5"/><circle cx="24" cy="62" r="3.5"/><circle cx="96" cy="62" r="3.5"/></g><rect x="30" y="48" width="60" height="26" rx="13" fill="#0b0618"/><circle cx="46" cy="61" r="7" fill="#22e5ff"/><circle cx="74" cy="61" r="7" fill="#22e5ff"/><path d="M48 84q12 9 24 0" stroke="#0b0618" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="57" y="2" width="6" height="14" rx="3" fill="#ff7ad9"/><circle cx="60" cy="4" r="5" fill="#ff7ad9"/></svg></span></span><em>Games</em></button>
+ <button class="mid" data-go="games"><span class="ring"><span><svg viewBox="0 0 120 120" width="60" height="60" aria-hidden="true"><defs><radialGradient id="mn" cx="38%" cy="28%"><stop offset="0" stop-color="#9af6ff"/><stop offset="1" stop-color="#6a3df0"/></radialGradient></defs><circle class="rs" cx="60" cy="62" r="52" fill="#1a1050" stroke="#22e5ff" stroke-width="3"/><circle cx="60" cy="62" r="42" fill="url(#mn)"/><g fill="#1a1050"><circle cx="60" cy="26" r="3.5"/><circle cx="60" cy="98" r="3.5"/><circle cx="24" cy="62" r="3.5"/><circle cx="96" cy="62" r="3.5"/></g><rect x="30" y="48" width="60" height="26" rx="13" fill="#0b0618"/><circle cx="46" cy="61" r="7" fill="#22e5ff"/><circle cx="74" cy="61" r="7" fill="#22e5ff"/><path d="M48 84q12 9 24 0" stroke="#0b0618" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="57" y="2" width="6" height="14" rx="3" fill="#ff7ad9"/><circle cx="60" cy="4" r="5" fill="#ff7ad9"/></svg></span></span><em>Games</em></button>
  <button data-go="friends" data-ic="users">Friends</button>
  <button data-go="wallet" data-ic="wallet">Wallet</button>
 </nav>
@@ -168,16 +168,16 @@ function pop(h,t){$("pph").textContent=h;$("ppt").textContent=t;$("pop").classLi
 $("ppk").onclick=()=>$("pop").classList.remove("on");
 
 // ---------- pop-up ads (Adexium): requested only while a menu screen is open, never during a game ----------
-const AD_GAP=120000,AD_FIRST=30000;
+const AD_GAP=60000,AD_FIRST=10000,AD_RETRY=15000;
 let adx=null,adxAsking=0,adxNext=Date.now()+AD_FIRST;
 const menuIdle=()=>!!S&&!busy&&!document.hidden&&!["play","cont","pop","sheet"].some(i=>$(i).classList.contains("on"));
 function adxLater(ms){adxNext=Date.now()+ms;adxAsking=0}
 function initAdexium(){
  try{
-  adx=new AdexiumWidget({wid:"d8fa3b18-a8fe-43f0-8b0e-3429f5d9a8e8",adFormat:"interstitial",debug:false});
-  adx.on("adReceived",ads=>{adxAsking=0;if(menuIdle()){try{adx.displayAd(ads)}catch(e){}adxLater(AD_GAP)}else adxLater(10000)});
-  adx.on("noAdFound",()=>adxLater(30000));
-  adx.on("requestAdError",()=>adxLater(30000));
+  adx=new AdexiumWidget({wid:"d8fa3b18-a8fe-43f0-8b0e-3429f5d9a8e8",adFormat:"interstitial",debug:false,firstAdImpressionIntervalInSeconds:10,adImpressionIntervalInSeconds:60});
+  adx.on("adReceived",ads=>{adxAsking=0;if(menuIdle()){try{adx.displayAd(ads)}catch(e){}adxLater(AD_GAP)}else adxLater(5000)});
+  adx.on("noAdFound",()=>adxLater(AD_RETRY));
+  adx.on("requestAdError",()=>adxLater(AD_RETRY));
   adx.on("adDisplayed",()=>adxLater(AD_GAP));
   adx.on("adClosed",()=>adxLater(AD_GAP));
  }catch(e){adx=null}
@@ -185,9 +185,9 @@ function initAdexium(){
 initAdexium();
 setInterval(()=>{
  if(!adx)return;const now=Date.now();
- if(adxAsking&&now-adxAsking>15000)adxLater(30000);
+ if(adxAsking&&now-adxAsking>12000)adxLater(AD_RETRY);
  if(adxAsking||now<adxNext||!menuIdle())return;
- adxAsking=now;try{adx.requestAd("interstitial")}catch(e){adxLater(30000)}
+ adxAsking=now;try{adx.requestAd("interstitial")}catch(e){adxLater(AD_RETRY)}
 },3000);
 
 // ---------- games list ----------
@@ -281,11 +281,11 @@ async function claimTask(id){
  finally{busy=false;render()}
 }
 
-// ---------- reward ads: Monetag rewarded interstitial. The server pays only after Monetag reports the view. ----------
+// ---------- reward ads: Monetag Rewarded Popup (must be started from a tap). The server pays only after Monetag reports the view. ----------
 async function monetag(start){
  const f=window.show_12392915;if(typeof f!=="function")throw new Error("No ad available right now. Try again later.");
  const id=await start();const t0=Date.now();
- try{await f({ymid:id})}catch(e){throw new Error("The ad could not be shown. Try again.")}
+ try{await f({type:"pop",ymid:id})}catch(e){throw new Error("The ad could not be shown. Try again.")}
  const w=11000-(Date.now()-t0);if(w>0)await sleep(w);
  for(let i=0;i<10;i++){
   try{await api("ad_complete",{ad_id:id});return id}
@@ -364,7 +364,7 @@ function arcade(box,make,done){
  const G=make(E);
  function ask(){
   showCont(E.conts,maxL,async()=>{
-   const ad=await gigapub(async()=>(await api("ad_start",{game_id:gid,partner:"gigapub",purpose:"continue"})).ad_id);
+   const ad=await monetag(async()=>(await api("ad_start",{game_id:gid,partner:"monetag",purpose:"continue"})).ad_id);
    const d=await api("continue_game",{game_id:gid,ad_id:ad});setState(d);
    E.conts=typeof d.continues_left==="number"?d.continues_left:Math.max(0,E.conts-1);
    E.lives=1;hearts();E.inv=2200;cd=3;G.reset&&G.reset(true);hideCont();paused=false;
@@ -751,17 +751,24 @@ const GAMES={trivia,snake:(b,d)=>arcade(b,snake,d),runner:(b,d)=>arcade(b,runner
 
 // ---------- after a game: reward ad, then the server pays by play time ----------
 async function afterGame(secs){
- $("pb").innerHTML='<div class="mid2"><h2>Great game!</h2><p>Loading your reward ad...</p></div>';
- try{
-  const ad=S.rules.ads_required?await gigapub(async()=>(await api("ad_start",{game_id:gid,partner:"gigapub",purpose:"reward"})).ad_id):null;
+ const fin=async ad=>{
   const d=await api("finish_game",{game_id:gid,ad_id:ad,secs});setState(d);
   $("pb").innerHTML=`<div class="mid2"><h2>Well played!</h2><div class="num">+${d.reward}</div><p>points ${usd(d.reward)}${secs!=null?" · played "+(d.secs??secs)+"s":""}</p><button class="btn" id="pc">Continue</button></div>`;
   $("pc").onclick=()=>$("play").classList.remove("on");
   if(d.reward<d.full)pop("The ad was not clicked","You watched the ad, but it did not earn, so you received "+d.reward+" points instead of "+d.full+". Click an ad to get the full reward next time.");
- }catch(e){
+ };
+ const fail=e=>{
   $("pb").innerHTML=`<div class="mid2"><h2>${e.message}</h2><button class="btn cy" id="pr">Try again</button><button class="btn" id="pc">Close</button></div>`;
   $("pr").onclick=()=>afterGame(secs);$("pc").onclick=()=>$("play").classList.remove("on");
- }
+ };
+ if(!S.rules.ads_required){$("pb").innerHTML='<div class="mid2"><h2>Great game!</h2><p>Collecting your reward...</p></div>';try{await fin(null)}catch(e){fail(e)}return}
+ // the ad is prepared first, so the tap can open the popup straight away
+ const pre=api("ad_start",{game_id:gid,partner:"monetag",purpose:"reward"}).then(r=>r.ad_id);pre.catch(()=>{});
+ $("pb").innerHTML='<div class="mid2"><h2>Great game!</h2><p>Watch a short ad to collect your reward.</p><button class="btn cy" id="pw">Watch ad &amp; collect</button></div>';
+ $("pw").onclick=async()=>{
+  $("pw").disabled=true;$("pw").textContent="Opening ad...";
+  try{const ad=await monetag(()=>pre);$("pb").innerHTML='<div class="mid2"><h2>Great game!</h2><p>Collecting your reward...</p></div>';await fin(ad)}catch(e){fail(e)}
+ };
 }
 async function playGame(g){
  if(busy)return;busy=true;render();
