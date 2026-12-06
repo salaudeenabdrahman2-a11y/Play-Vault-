@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#0b0618">
 <meta name="6a97888e-site-verification" content="2d0ab21a4d3e290a3477cf97204ef9d7">
 <title>Playvault</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <script src="https://telegram.org/js/telegram-web-app.js?56"></script>
 <script src='//libtl.com/sdk.js' data-zone='12392915' data-sdk='show_12392915'></script>
-<script src="https://ad.gigapub.tech/script?id=9484"></script>
 <script src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -107,7 +107,7 @@ input{width:100%;background:#0e0826;border:1px solid var(--line);border-radius:1
 <section id="wallet" class="sec"><h1>Wallet</h1>
  <div class="glass"><div class="mut sm">AVAILABLE</div><div class="num" id="wbal">0</div><p id="wrate" class="sm"></p><button class="btn" id="openw2">Withdraw</button></div>
  <h3>Recent requests</h3><div id="wlist" class="mut">No requests yet.</div>
- <div class="glass sm">Payouts are sent in GRAM (the native Toncoin) on the TON network. The GRAM amount is worked out from the live price when your payout is sent. Never share your wallet recovery phrase with anyone.</div></section>
+ <div class="glass sm">Payouts are sent in GRAM (the native Toncoin) on the TON network. The GRAM amount is worked out from the live price when your payout is sent. Never share your wallet recovery phrase with anyone.</div><p style="text-align:center;font-size:10px;opacity:.4;margin:18px 0 0">Version 2026-12-06 b</p></section>
 </div>
 
 <div class="layer" id="sheet"><div class="dim" id="sdim"></div><div class="panel">
@@ -170,16 +170,18 @@ $("ppk").onclick=()=>$("pop").classList.remove("on");
 // ---------- pop-up ads (Adexium): requested only while a menu screen is open, never during a game ----------
 const AD_GAP=60000,AD_FIRST=10000,AD_RETRY=15000;
 let adx=null,adxAsking=0,adxNext=Date.now()+AD_FIRST;
-const menuIdle=()=>!!S&&!busy&&!document.hidden&&!["play","cont","pop","sheet"].some(i=>$(i).classList.contains("on"));
+let rw=null;
+const menuIdle=()=>!!S&&!busy&&!rw&&!document.hidden&&!["play","cont","pop","sheet"].some(i=>$(i).classList.contains("on"));
 function adxLater(ms){adxNext=Date.now()+ms;adxAsking=0}
 function initAdexium(){
  try{
   adx=new AdexiumWidget({wid:"d8fa3b18-a8fe-43f0-8b0e-3429f5d9a8e8",adFormat:"interstitial",debug:false,firstAdImpressionIntervalInSeconds:10,adImpressionIntervalInSeconds:60});
-  adx.on("adReceived",ads=>{adxAsking=0;if(menuIdle()){try{adx.displayAd(ads)}catch(e){}adxLater(AD_GAP)}else adxLater(5000)});
-  adx.on("noAdFound",()=>adxLater(AD_RETRY));
-  adx.on("requestAdError",()=>adxLater(AD_RETRY));
-  adx.on("adDisplayed",()=>adxLater(AD_GAP));
-  adx.on("adClosed",()=>adxLater(AD_GAP));
+  adx.on("adReceived",ads=>{adxAsking=0;if(rw){rw.received(ads);return}if(menuIdle()){try{adx.displayAd(ads)}catch(e){}adxLater(AD_GAP)}else adxLater(5000)});
+  adx.on("noAdFound",()=>{if(rw)rw.noad();else adxLater(AD_RETRY)});
+  adx.on("requestAdError",()=>{if(rw)rw.noad();else adxLater(AD_RETRY)});
+  adx.on("adDisplayed",()=>{if(rw)rw.shown();else adxLater(AD_GAP)});
+  adx.on("adPlaybackCompleted",()=>{if(rw)rw.completed()});
+  adx.on("adClosed",()=>{if(rw)rw.closed();else adxLater(AD_GAP)});
  }catch(e){adx=null}
 }
 initAdexium();
@@ -199,7 +201,7 @@ const GL=[
  ["ninja","Ninja climb","Tap to jump walls, dodge the spikes","#22e5ff","#3b82f6","🥷"]];
 const playsLeft=g=>S?Math.max(0,(S.rules.plays_per_game||5)-((S.plays_today&&S.plays_today[g])||0)):0;
 function renderGames(){
- const R=S?.rules,full=R?R.points_full:100,low=R&&R.tiers?R.tiers[0].points:30;
+ const R=S?.rules,full=R?R.points_full:100,low=R&&R.tiers?R.tiers[0].points:15;
  $("glist").innerHTML=GL.map(g=>`<div class="gc" style="background:linear-gradient(135deg,${g[3]}33,#17103a 70%)"><div class="gi" style="background:linear-gradient(135deg,${g[3]},${g[4]})">${g[5]}</div><div style="flex:1;min-width:0"><b>${g[1]}</b><div class="d">${g[2]}</div><span class="pts">${g[0]==="trivia"?"+"+(R&&R.trivia_points!=null?R.trivia_points:full)+" pts":"+"+low+" to +"+full+" pts"}</span><span class="left">${S?playsLeft(g[0])+" plays left":""}</span></div><button class="btn mini" data-g="${g[0]}">Play</button></div>`).join("");
 }
 $("glist").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b&&!b.disabled)playGame(b.dataset.g)});
@@ -244,13 +246,13 @@ function setState(d){if(!d.state)return;S=d.state;offset=new Date(S.server_time)
 
 // ---------- daily tasks ----------
 const TK=[
- {id:"gigapub",t:"Watch a short ad",d:"Watch one short ad",ic:"📺",bg:"linear-gradient(135deg,#22e5ff,#3b82f6)"},
+ {id:"gigapub",t:"Daily gift",d:"Claim your free daily gift",ic:"🎁",bg:"linear-gradient(135deg,#22e5ff,#3b82f6)"},
  {id:"monetag",t:"Watch Monetag ad",d:"Watch one short ad",ic:"🎬",bg:"linear-gradient(135deg,#8b5cf6,#4f46e5)"},
  {id:"join_official",t:"Join our official channel",d:"Join, then tap Claim",ic:"📣",bg:"linear-gradient(135deg,#ff7ad9,#8b5cf6)"},
  {id:"join_withdrawal",t:"Join the withdrawal channel",d:"See payout proofs, then tap Claim",ic:"💸",bg:"linear-gradient(135deg,#34d399,#0891b2)"}];
 $("tasks").innerHTML=TK.map(k=>`<div class="tk" id="tk-${k.id}"><div class="ti" style="background:${k.bg}">${k.ic}</div><div style="flex:1;min-width:0"><b>${k.t}</b><div class="d" id="td-${k.id}">${k.d}</div></div><span class="pts" id="tp-${k.id}">+0</span><button class="btn mini" data-tk="${k.id}">Go</button></div>`).join("");
 function leftTxt(ms){const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);return h>0?h+"h "+m+"m":Math.max(1,m)+"m"}
-const isAdTask=id=>id==="monetag"||id==="gigapub";
+const isAdTask=id=>id==="monetag";
 function renderTasks(){
  if(!S||!S.tasks)return;
  S.tasks.forEach(t=>{
@@ -259,12 +261,12 @@ function renderTasks(){
   $("tp-"+t.id).textContent="+"+(t.points||0);
   $("tk-"+t.id).classList.toggle("done",!avail);
   $("td-"+t.id).textContent=!avail?"Done. Back in "+leftTxt(ms):k.d;
-  const b=document.querySelector(`[data-tk="${t.id}"]`);b.disabled=busy||!avail;b.textContent=!avail?"Done":isAdTask(t.id)?"Watch":joined[t.id]?"Claim":"Join";
+  const b=document.querySelector(`[data-tk="${t.id}"]`);b.disabled=busy||!avail;b.textContent=!avail?"Done":isAdTask(t.id)?"Watch":t.id==="gigapub"||joined[t.id]?"Claim":"Join";
  });
 }
 $("tasks").addEventListener("click",e=>{
  const b=e.target.closest("[data-tk]");if(!b||b.disabled||!S)return;const id=b.dataset.tk;
- if(isAdTask(id))return claimTask(id);
+ if(isAdTask(id)||id==="gigapub")return claimTask(id);
  const t=(S.tasks||[]).find(x=>x.id===id);
  if(!joined[id]){joined[id]=true;if(t&&t.url){tg?.openTelegramLink?tg.openTelegramLink(t.url):window.open(t.url,"_blank")}renderTasks()}
  else claimTask(id);
@@ -274,7 +276,6 @@ async function claimTask(id){
  try{
   let ad=null;
   if(id==="monetag")ad=await monetag(async()=>(await api("task_ad_start",{task:"monetag"})).ad_id);
-  else if(id==="gigapub")ad=await gigapub(async()=>(await api("task_ad_start",{task:"gigapub"})).ad_id);
   const d=await api("task_claim",{task:id,ad_id:ad});
   setState(d);toast("+"+d.reward+" points");
  }catch(e){if(/Join the channel/.test(e.message))joined[id]=false;toast(e.message,true)}
@@ -303,6 +304,32 @@ async function gigapub(start){
   try{await api("ad_complete",{ad_id:id});return id}
   catch(e){if(!/not finished/.test(e.message)||i===3)throw e;await sleep(1500)}
  }
+}
+
+// ---------- reward ads: Adexium rewarded ad. It gives no server confirmation, so the server checks the timing. ----------
+function adexReward(start){
+ return new Promise(async(resolve,reject)=>{
+  if(!adx||rw){reject(new Error("No ad available right now. Try again later."));return}
+  let id;try{id=await start()}catch(e){reject(e);return}
+  const t0=Date.now(),r={done:false,t:0};
+  const end=(ok,msg)=>{if(rw!==r)return;clearTimeout(r.to);rw=null;adxLater(AD_GAP);if(!ok){reject(new Error(msg));return}
+   (async()=>{
+    const w=9000-(Date.now()-t0);if(w>0)await sleep(w);
+    for(let i=0;i<4;i++){
+     try{await api("ad_complete",{ad_id:id});resolve(id);return}
+     catch(e){if(!/not finished/.test(e.message)||i===3){reject(e);return}await sleep(1500)}
+    }
+   })();
+  };
+  r.received=ads=>{try{adx.displayAd(ads)}catch(e){end(false,"The ad could not be shown. Try again.")}};
+  r.noad=()=>end(false,"No ad available right now. Try again in a moment.");
+  r.shown=()=>{r.t=Date.now();clearTimeout(r.to);r.to=setTimeout(()=>end(false,"The ad did not finish. Try again."),180000)};
+  r.completed=()=>{r.done=true};
+  r.closed=()=>{if(r.done||(r.t&&Date.now()-r.t>=6000))end(true);else end(false,"The ad was not finished. Watch the full ad to get your reward.")};
+  r.to=setTimeout(()=>end(false,"No ad available right now. Try again in a moment."),20000);
+  rw=r;
+  try{adx.requestRewardedAd("interstitial")}catch(e){end(false,"No ad available right now. Try again later.")}
+ });
 }
 
 // ---------- trivia ----------
@@ -364,7 +391,7 @@ function arcade(box,make,done){
  const G=make(E);
  function ask(){
   showCont(E.conts,maxL,async()=>{
-   const ad=await monetag(async()=>(await api("ad_start",{game_id:gid,partner:"monetag",purpose:"continue"})).ad_id);
+   const ad=await adexReward(async()=>(await api("ad_start",{game_id:gid,partner:"adexium",purpose:"continue"})).ad_id);
    const d=await api("continue_game",{game_id:gid,ad_id:ad});setState(d);
    E.conts=typeof d.continues_left==="number"?d.continues_left:Math.max(0,E.conts-1);
    E.lives=1;hearts();E.inv=2200;cd=3;G.reset&&G.reset(true);hideCont();paused=false;
@@ -763,11 +790,11 @@ async function afterGame(secs){
  };
  if(!S.rules.ads_required){$("pb").innerHTML='<div class="mid2"><h2>Great game!</h2><p>Collecting your reward...</p></div>';try{await fin(null)}catch(e){fail(e)}return}
  // the ad is prepared first, so the tap can open the popup straight away
- const pre=api("ad_start",{game_id:gid,partner:"monetag",purpose:"reward"}).then(r=>r.ad_id);pre.catch(()=>{});
+ const pre=api("ad_start",{game_id:gid,partner:"adexium",purpose:"reward"}).then(r=>r.ad_id);pre.catch(()=>{});
  $("pb").innerHTML='<div class="mid2"><h2>Great game!</h2><p>Watch a short ad to collect your reward.</p><button class="btn cy" id="pw">Watch ad &amp; collect</button></div>';
  $("pw").onclick=async()=>{
   $("pw").disabled=true;$("pw").textContent="Opening ad...";
-  try{const ad=await monetag(()=>pre);$("pb").innerHTML='<div class="mid2"><h2>Great game!</h2><p>Collecting your reward...</p></div>';await fin(ad)}catch(e){fail(e)}
+  try{const ad=await adexReward(()=>pre);$("pb").innerHTML='<div class="mid2"><h2>Great game!</h2><p>Collecting your reward...</p></div>';await fin(ad)}catch(e){fail(e)}
  };
 }
 async function playGame(g){
